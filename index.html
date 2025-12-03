@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tristan Skrox - Time for Art</title>
+    <style>
+        /* --- STYLE OGÓLNE --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --accent-color: #333333;
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; padding: 0; margin: 0; }
+
+        /* --- PASEK POWIADOMIEŃ (Top Bar) --- */
+        .top-bar {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 8px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        /* Animacja przesuwania tekstu promo */
+        .marquee {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* --- NAGŁÓWEK (Menu) --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- SEKCJA GŁÓWNA (HERO) --- */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: #f9f9f9;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-transform: lowercase; /* Stylizacja na "time for art" */
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+
+        .hero-btn {
+            background-color: #000;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 0; /* Kanciaste przyciski jak na oryginale */
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+        .hero-btn:hover { opacity: 0.8; }
+
+        /* --- KATEGORIE (SUMMR, JEANSY...) --- */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .cat-card {
+            background: #f4f4f4;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cat-card h2 { margin: 0; font-size: 2rem; text-transform: uppercase; }
+        .cat-card span { margin-top: 10px; font-weight: bold; display: block; }
+
+        /* --- SEKCJA MATERIAŁÓW (Art, Steel, Leather) --- */
+        .materials {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px;
+            text-align: center;
+            background-color: #fff;
+        }
+        .material-item h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .material-icon { 
+            width: 100px; 
+            height: 100px; 
+            background: #ddd; /* Placeholder na obrazek */
+            border-radius: 50%; 
+            margin: 0 auto;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+        }
+
+        /* --- PRODUKTY (BESTSELLERS) --- */
+        .products-section {
+            padding: 40px;
+        }
+        .products-title { text-align: center; font-size: 2.5rem; margin-bottom: 40px; }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            text-align: center;
+            border: 1px solid #eee;
+            padding: 20px;
+            transition: transform 0.2s;
+        }
+        .product-card:hover { transform: translateY(-5px); }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            background-color: #f0f0f0; /* Kolor zastępczy zamiast zdjęcia */
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .product-title { font-weight: bold; font-size: 1.1rem; margin-bottom: 5px; }
+        .product-price { color: #555; }
+
+        /* --- CECHY (Great Prices itp.) --- */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px;
+            background-color: #fafafa;
+            border-top: 1px solid #eee;
+        }
+        .feature-item { max-width: 250px; text-align: center; }
+        .feature-item strong { display: block; margin-bottom: 5px; }
+
+        /* --- NEWSLETTER --- */
+        .newsletter {
+            padding: 50px 20px;
+            text-align: center;
+            background-color: #000;
+            color: #fff;
+        }
+        .newsletter input {
+            padding: 10px;
+            width: 300px;
+            border: none;
+            margin-right: 10px;
+        }
+        .newsletter button {
+            padding: 10px 20px;
+            background: #fff;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* --- STOPKA --- */
+        footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 40px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        footer h3 { color: #fff; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px; }
+        footer ul li { margin-bottom: 10px; }
+        footer a:hover { color: #fff; }
+
+        /* Responsywność dla telefonów */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 20px; }
+            nav ul { flex-direction: column; text-align: center; }
+            .materials { flex-direction: column; gap: 30px; }
+            footer { flex-direction: column; text-align: center; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="marquee">
+            -10% z kodem: PROMO10 &nbsp;&nbsp;&nbsp; -25% with LUX25 code Best deal in tristan skrox history &nbsp;&nbsp;&nbsp; -10% z kodem: PROMO10
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">Tristan Skrox</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Shop</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="https://stanislawkasa.github.io/skrox-skulpture-buy-ledzenie/">Buy (External)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>time for art</h1>
+        <p>Watch that get’s compliments, after first stair, not after bragging price tags.</p>
+        <a href="#products" class="hero-btn">Zobacz ofertę</a>
+    </section>
+
+    <section class="categories">
+        <div class="cat-card">
+            <h2>SUMMR</h2>
+            <span>Zobacz nową kolekcję ></span>
+        </div>
+        <div class="cat-card">
+            <h2>JEANSY</h2>
+            <span>Klasyczne denimowe trendy ></span>
+        </div>
+        <div class="cat-card">
+            <h2>BLUZY</h2>
+            <span>Stylowe bluzy ></span>
+        </div>
+    </section>
+
+    <section class="materials">
+        <div class="material-item">
+            <div class="material-icon">
+                <span style="font-size:2rem;">🎨</span>
+            </div>
+            <h3>art</h3>
+        </div>
+        <div class="material-item">
+            <div class="material-icon">
+                <span style="font-size:2rem;">⚙️</span>
+            </div>
+            <h3>steel</h3>
+        </div>
+        <div class="material-item">
+            <div class="material-icon">
+                <span style="font-size:2rem;">🐊</span>
+            </div>
+            <h3>Lether</h3>
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <h2 class="products-title">Bestsellers</h2>
+        
+        <div class="products-grid">
+            
+            <div class="product-card">
+                <img src="explorer.jpg" alt="Zegarek Explorer" class="product-img">
+                <div class="product-title">Explorer Genghis Khan</div>
+                <div class="product-price">280,00 PLN</div>
+                <a href="#" style="text-decoration:underline; font-size:0.9rem;">Szczegóły</a>
+            </div>
+
+            <div class="product-card">
+                <img src="filigree.jpg" alt="Filigree" class="product-img">
+                <div class="product-title">Filigree</div>
+                <div class="product-price">245,00 PLN</div>
+                <a href="#" style="text-decoration:underline; font-size:0.9rem;">Szczegóły</a>
+            </div>
+
+            <div class="product-card">
+                <img src="krakens.jpg" alt="Krakens Eye" class="product-img">
+                <div class="product-title">Krakens Eye</div>
+                <div class="product-price">245,00 PLN</div>
+                <a href="#" style="text-decoration:underline; font-size:0.9rem;">Szczegóły</a>
+            </div>
+
+            </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-item">
+            <strong>Great Prices</strong>
+            Engineered at premium standards. Priced for real people.
+        </div>
+        <div class="feature-item">
+            <strong>Free Worldwide Shipping</strong>
+            Always. No hidden fees.
+        </div>
+        <div class="feature-item">
+            <strong>14-Day Risk-Free Returns</strong>
+            No questions asked.
+        </div>
+        <div class="feature-item">
+            <strong>1-Year Warranty</strong>
+            Full peace of mind.
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <h2>NEWSLETTER</h2>
+        <form action="#" method="POST">
+            <input type="email" placeholder="Twój e-mail" required>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>tristanskrox@gmail.com</p>
+        </div>
+        
+        <div class="footer-col">
+            <h3>Info</h3>
+            <ul>
+                <li><a href="#">Regulamin</a></li>
+                <li><a href="#">Delivery and returns</a></li>
+                <li><a href="#">Privacy policy</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Follow us</h3>
+            <div class="socials">
+                <a href="https://facebook.com">FB</a> | 
+                <a href="https://instagram.com">IG</a> | 
+                <a href="https://youtube.com">YT</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
